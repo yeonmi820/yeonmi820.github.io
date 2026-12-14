@@ -97,7 +97,9 @@ export function WorkDetail() {
               <ImageWithFallback
                 src={game.image}
                 alt={game.title}
-                className="w-full aspect-[21/9] object-cover"
+                className={`w-full aspect-[21/9] ${
+                  game.imageFit === "contain" ? "object-contain bg-muted" : "object-cover"
+                }`}
               />
             </motion.div>
           )}
@@ -111,6 +113,7 @@ export function WorkDetail() {
           >
             <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-4 mb-6">
               <h1
+                className="text-balance"
                 style={{
                   fontFamily: 'var(--font-display)',
                   fontSize: 'clamp(2.5rem, 6vw, 4rem)',
@@ -169,7 +172,7 @@ export function WorkDetail() {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="grid md:grid-cols-2 gap-12 mb-16"
             >
-              <div>
+              <div className={game.challenges ? undefined : "md:col-span-2 max-w-3xl"}>
                 <h2
                   className="mb-4"
                   style={{

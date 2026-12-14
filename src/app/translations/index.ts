@@ -13,11 +13,10 @@ export const translations = {
     hero: {
       greeting: "Yanmei Cui",
       tagline: "Game Design, Technology & Collaboration",
-      description: "Bridging creative ideas, technical development, and people.",
+      description: "Press E to Interact. Or R to Resume ;P",
       background: [
-        "Game Design & Technology MSc Candidate, University of Gothenburg",
-        "Former Bridge System Engineer at Samsung SDS",
-        "Korean & Mandarin (native), English (fluent)",
+        "Bridging creative ideas, technical development, and people.",
+        "Mandarin · Korean · English",
       ],
       viewWork: "View Work",
       resume: "Resume",
@@ -27,8 +26,14 @@ export const translations = {
       detailsComingSoon: "Project details coming soon",
       games: {
         "bunny-adventure-2": {
-          description: "A collaborative game development project built with Unity HDRP.",
-          tags: ["Unity HDRP"],
+          description: "A 3D adventure where a bunny explores an eerie world, solves environmental puzzles, and evades Pumpkin People.",
+          tags: ["3D Adventure", "Environmental Puzzles"],
+          overview: [
+            "The playable demo begins with the bunny trapped in its burrow. Fixed camera angles guide the opening puzzles, then a follow camera takes over as the area opens up. Players learn to run, dash, bite, and drag objects to explore and solve puzzles.",
+            "Pumpkin People patrol the area and give chase when they spot the bunny. Checkpoints save progress, and visual indicators show where to go and what players can interact with.",
+            "The team is building the game in Unity with HDRP and is still developing its horror art direction.",
+            "Where’s Bunny Adventure 1? There isn’t one. The 2 is part of the name.",
+          ].join("\n\n"),
         },
         "no-comment": {
           description: "Overlay patterns, reveal secrets: A puzzle game of redacted truths.",
@@ -214,11 +219,10 @@ export const translations = {
     hero: {
       greeting: "崔妍美",
       tagline: "游戏设计、技术与协作",
-      description: "连接创意、技术开发与团队。",
+      description: "按 E 互动，或按 R 查看简历 ;P",
       background: [
-        "哥德堡大学游戏设计与技术硕士在读",
-        "曾任三星 SDS 桥梁系统工程师",
-        "韩语和普通话（母语），英语（流利）",
+        "连接创意、技术开发与团队。",
+        "中文 · 韩语 · 英语",
       ],
       viewWork: "查看作品",
       resume: "查看简历",
@@ -228,8 +232,14 @@ export const translations = {
       detailsComingSoon: "项目详情待补充",
       games: {
         "bunny-adventure-2": {
-          description: "使用 Unity HDRP 合作开发的游戏项目。",
-          tags: ["Unity HDRP"],
+          description: "一款 3D 冒险游戏。玩家扮演一只兔子，在诡异的世界中探索、解谜，并躲避南瓜人的追捕。",
+          tags: ["3D 冒险", "环境解谜"],
+          overview: [
+            "试玩从兔子被困在洞穴里开始。固定镜头引导玩家解开开场谜题。随着探索范围扩大，镜头切换为跟随视角。玩家可以奔跑、冲刺、啃咬和拖动物体，并用这些动作探索环境、解开谜题。",
+            "南瓜人会在区域内巡逻，发现兔子后便开始追赶。检查点保存进度，视觉提示帮助玩家辨认路线和可交互的对象。",
+            "这是一个正在开发的团队项目，使用 Unity HDRP 制作，恐怖美术风格仍在完善中。",
+            "《Bunny Adventure 1》在哪？没有第一部。这个「2」就是名字的一部分。",
+          ].join("\n\n"),
         },
         "no-comment": {
           description: "重叠图案，揭开秘密：一款关于被涂黑真相的解谜游戏。",

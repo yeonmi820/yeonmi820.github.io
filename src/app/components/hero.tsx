@@ -1,17 +1,51 @@
 import { motion } from "motion/react";
-import { Link } from "react-router";
+import { useEffect } from "react";
+import { Link, useNavigate } from "react-router";
 import { localizedPath, useLanguage } from "../contexts/LanguageContext";
 import { translations } from "../translations";
+
+function scrollToWork() {
+  document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+}
 
 export function Hero() {
   const { language } = useLanguage();
   const t = translations[language];
-  const scrollToWork = () => {
-    const element = document.getElementById('work');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+  const navigate = useNavigate();
+  const resumePath = localizedPath("/resume", language);
+
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (
+        event.defaultPrevented || event.repeat || event.isComposing ||
+        event.altKey || event.ctrlKey || event.metaKey
+      ) {
+        return;
+      }
+
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.isContentEditable || target.closest("input, textarea, select, [role='textbox']"))
+      ) {
+        return;
+      }
+
+      switch (event.key.toLowerCase()) {
+        case "e":
+          event.preventDefault();
+          scrollToWork();
+          break;
+        case "r":
+          event.preventDefault();
+          navigate(resumePath);
+          break;
+      }
     }
-  };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [navigate, resumePath]);
 
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center px-6 py-24">
@@ -81,6 +115,7 @@ export function Hero() {
         >
           <button
             onClick={scrollToWork}
+            aria-keyshortcuts="E"
             className="px-8 py-3 bg-primary text-primary-foreground rounded hover:bg-primary/90 transition-colors inline-block"
             style={{
               fontFamily: 'var(--font-body)',
@@ -92,7 +127,8 @@ export function Hero() {
           </button>
 
           <Link
-            to={localizedPath("/resume", language)}
+            to={resumePath}
+            aria-keyshortcuts="R"
             className="px-8 py-3 border border-border text-foreground rounded hover:bg-muted transition-colors inline-block"
             style={{
               fontFamily: 'var(--font-body)',

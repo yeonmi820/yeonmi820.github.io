@@ -3,6 +3,8 @@ export interface ProjectAssets {
   slug: string;
   year?: string;
   image?: string;
+  coverImage?: string;
+  imageFit?: "cover" | "contain";
   hoverImage?: string;
   gallery?: readonly string[];
 }
@@ -20,6 +22,8 @@ export const projects = [
   {
     title: "Bunny Adventure 2",
     slug: "bunny-adventure-2",
+    image: "/image/bunny-adventure-2.webp",
+    imageFit: "contain",
   },
   {
     title: "AVEngine",
@@ -33,6 +37,7 @@ export const projects = [
     title: "MPC",
     slug: "mpc",
     image: "/image/MPC1.png",
+    coverImage: "/image/MPC-cover.webp",
     hoverImage: "/image/MPC3.png",
     year: "2026",
     gallery: ["/image/MPC1.png", "/image/MPC3.png"],

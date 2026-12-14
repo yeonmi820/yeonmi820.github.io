@@ -15,6 +15,9 @@ export function GameCard({ game, index }: GameCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const { language } = useLanguage();
   const workPath = localizedPath(`/work/${game.slug}`, language);
+  const hoverImage = isHovered ? game.hoverImage : undefined;
+  const image = hoverImage ?? game.coverImage ?? game.image;
+  const showFullImage = !hoverImage && (Boolean(game.coverImage) || game.imageFit === "contain");
 
   return (
     <motion.div
@@ -32,11 +35,13 @@ export function GameCard({ game, index }: GameCardProps) {
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.4 }}
           >
-            {game.image ? (
+            {image ? (
               <ImageWithFallback
-                src={isHovered && game.hoverImage ? game.hoverImage : game.image}
+                src={image}
                 alt={game.title}
-                className="w-full aspect-[4/3] object-cover transition-opacity duration-500"
+                className={`w-full aspect-[4/3] transition-opacity duration-500 ${
+                  showFullImage ? "object-contain bg-muted" : "object-cover"
+                }`}
               />
             ) : (
               <div className="w-full aspect-[4/3] grid place-items-center bg-muted px-4 text-center text-muted-foreground text-sm">
