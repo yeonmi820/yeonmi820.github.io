@@ -13,7 +13,10 @@ export const translations = {
     hero: {
       greeting: "Yanmei Cui",
       tagline: "Game Design, Technology & Collaboration",
-      description: "Press E to Interact. Or R to Resume ;P",
+      shortcuts: [
+        { before: "Press", key: "E", after: "to Play." },
+        { before: "Or", key: "R", after: "to Resume ;P" },
+      ],
       background: [
         "Bridging creative ideas, technical development, and people.",
         "Mandarin · Korean · English",
@@ -219,7 +222,10 @@ export const translations = {
     hero: {
       greeting: "崔妍美",
       tagline: "游戏设计、技术与协作",
-      description: "按 E 互动，或按 R 查看简历 ;P",
+      shortcuts: [
+        { before: "按", key: "E", after: "开玩，" },
+        { before: "或按", key: "R", after: "查看简历 ;P" },
+      ],
       background: [
         "连接创意、技术开发与团队。",
         "中文 · 韩语 · 英语",

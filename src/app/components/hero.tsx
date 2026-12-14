@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { useEffect } from "react";
+import { Fragment, useEffect } from "react";
 import { Link, useNavigate } from "react-router";
 import { localizedPath, useLanguage } from "../contexts/LanguageContext";
 import { translations } from "../translations";
@@ -84,24 +84,10 @@ export function Hero() {
           {t.hero.tagline}
         </motion.p>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-muted-foreground max-w-2xl mx-auto mb-5"
-          style={{
-            fontFamily: 'var(--font-body)',
-            fontSize: '1.0625rem',
-            lineHeight: '1.7'
-          }}
-        >
-          {t.hero.description}
-        </motion.p>
-
         <motion.ul
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
           className="text-muted-foreground max-w-2xl mx-auto mb-10 space-y-1 text-[0.9375rem] leading-relaxed"
         >
           {t.hero.background.map((item) => <li key={item}>{item}</li>)}
@@ -110,7 +96,7 @@ export function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
           className="flex gap-4 justify-center items-center flex-wrap"
         >
           <button
@@ -139,6 +125,26 @@ export function Hero() {
             {t.hero.resume}
           </Link>
         </motion.div>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="mt-4 text-sm leading-7 text-muted-foreground"
+        >
+          {t.hero.shortcuts.map(({ before, key, after }, index) => (
+            <Fragment key={key}>
+              {index > 0 && " "}
+              <span className="inline-block whitespace-nowrap">
+                {before}{" "}
+                <kbd className="inline-block min-w-[21px] rounded border border-b-2 border-foreground/15 bg-muted px-1 font-[family-name:var(--font-body)] text-xs font-semibold leading-[18px] text-foreground">
+                  {key}
+                </kbd>{" "}
+                {after}
+              </span>
+            </Fragment>
+          ))}
+        </motion.p>
       </div>
     </section>
   );
