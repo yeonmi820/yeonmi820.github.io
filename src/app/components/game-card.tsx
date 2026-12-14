@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { Link } from "react-router";
 import { useState } from "react";
@@ -13,6 +13,7 @@ interface GameCardProps {
 
 export function GameCard({ game, index }: GameCardProps) {
   const [isHovered, setIsHovered] = useState(false);
+  const reduceMotion = useReducedMotion();
   const { language } = useLanguage();
   const workPath = localizedPath(`/work/${game.slug}`, language);
   const hoverImage = isHovered ? game.hoverImage : undefined;
@@ -32,6 +33,7 @@ export function GameCard({ game, index }: GameCardProps) {
       <Link to={workPath} className="block" aria-label={game.title}>
         <div className="mb-6 overflow-hidden rounded relative">
           <motion.div
+            className="relative"
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.4 }}
           >
@@ -47,6 +49,18 @@ export function GameCard({ game, index }: GameCardProps) {
               <div className="w-full aspect-[4/3] grid place-items-center bg-muted px-4 text-center text-muted-foreground text-sm">
                 {translations[language].work.detailsComingSoon}
               </div>
+            )}
+            {isHovered && game.hoverVideo && !reduceMotion && (
+              <video
+                src={game.hoverVideo}
+                autoPlay
+                muted
+                loop
+                playsInline
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity"
+                onPlaying={(event) => event.currentTarget.classList.remove("opacity-0")}
+              />
             )}
           </motion.div>
         </div>

@@ -1,3 +1,9 @@
+export interface ProjectVideo {
+  src: string;
+  poster: string;
+  label: { en: string; zh: string };
+}
+
 export interface ProjectAssets {
   title: string;
   slug: string;
@@ -6,6 +12,9 @@ export interface ProjectAssets {
   coverImage?: string;
   imageFit?: "cover" | "contain";
   hoverImage?: string;
+  hoverVideo?: string;
+  gameplay?: ProjectVideo;
+  clips?: readonly ProjectVideo[];
   gallery?: readonly string[];
 }
 
@@ -24,6 +33,27 @@ export const projects = [
     slug: "bunny-adventure-2",
     image: "/image/bunny-adventure-2.webp",
     imageFit: "contain",
+    hoverVideo: "/video/bunny-adventure-2/chasing.mp4",
+    gameplay: {
+      src: "/video/bunny-adventure-2/burrow.mp4",
+      poster: "/video/bunny-adventure-2/burrow.jpg",
+      label: {
+        en: "Escaping the burrow by pulling a branch loose to move a boulder",
+        zh: "兔子拖动树枝，让巨石滚落，逃出地洞",
+      },
+    },
+    clips: [
+      {
+        src: "/video/bunny-adventure-2/dragging.mp4",
+        poster: "/video/bunny-adventure-2/dragging.jpg",
+        label: { en: "Dragging a branch", zh: "拖动树枝" },
+      },
+      {
+        src: "/video/bunny-adventure-2/popout.mp4",
+        poster: "/video/bunny-adventure-2/popout.jpg",
+        label: { en: "An ambush in the grass", zh: "草丛里的伏击" },
+      },
+    ],
   },
   {
     title: "AVEngine",

@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { GameplayVideo } from "../components/gameplay-video";
 import { Navigation } from "../components/navigation";
 import { useParams, Link } from "react-router";
 import { ArrowLeft } from "lucide-react";
@@ -86,21 +87,25 @@ export function WorkDetail() {
             </Link>
           </motion.div>
 
-          {/* Hero Image */}
-          {game.image && (
+          {/* Featured media */}
+          {(game.gameplay || game.image) && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
               className="mb-12 rounded-lg overflow-hidden"
             >
-              <ImageWithFallback
-                src={game.image}
-                alt={game.title}
-                className={`w-full aspect-[21/9] ${
-                  game.imageFit === "contain" ? "object-contain bg-muted" : "object-cover"
-                }`}
-              />
+              {game.gameplay ? (
+                <GameplayVideo video={game.gameplay} className="aspect-[1280/638]" />
+              ) : (
+                <ImageWithFallback
+                  src={game.image}
+                  alt={game.title}
+                  className={`w-full aspect-[21/9] ${
+                    game.imageFit === "contain" ? "object-contain bg-muted" : "object-cover"
+                  }`}
+                />
+              )}
             </motion.div>
           )}
 
@@ -262,6 +267,24 @@ export function WorkDetail() {
                   </p>
                 </div>
               )}
+            </motion.div>
+          )}
+
+          {game.clips && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="grid gap-8 sm:grid-cols-2"
+            >
+              {game.clips.map((clip) => (
+                <figure key={clip.src}>
+                  <GameplayVideo video={clip} className="aspect-square" />
+                  <figcaption className="mt-3 text-sm text-muted-foreground">
+                    {clip.label[language]}
+                  </figcaption>
+                </figure>
+              ))}
             </motion.div>
           )}
 

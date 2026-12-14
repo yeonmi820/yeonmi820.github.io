@@ -29,12 +29,12 @@ export const translations = {
       detailsComingSoon: "Project details coming soon",
       games: {
         "bunny-adventure-2": {
-          description: "A 3D adventure where a bunny explores an eerie world, solves environmental puzzles, and evades Pumpkin People.",
+          description: "A 3D puzzle adventure about a rabbit that escapes its burrow only to find a forest full of strange creatures.",
           tags: ["3D Adventure", "Environmental Puzzles"],
           overview: [
-            "The playable demo begins with the bunny trapped in its burrow. Fixed camera angles guide the opening puzzles, then a follow camera takes over as the area opens up. Players learn to run, dash, bite, and drag objects to explore and solve puzzles.",
-            "Pumpkin People patrol the area and give chase when they spot the bunny. Checkpoints save progress, and visual indicators show where to go and what players can interact with.",
-            "The team is building the game in Unity with HDRP and is still developing its horror art direction.",
+            "How does a rabbit move a boulder? By pulling on a branch. In the opening level, you tug the branch loose with your teeth and the boulder rolls into a gap, clearing a path out of the burrow.",
+            "Inside the burrow, we use fixed camera angles to keep the branch and the boulder in the same frame. Outside, the camera follows you into the tall grass. You have to watch how the creatures move and decide when to sneak past and when to run.",
+            "Bunny Adventure 2 is a team project in development with Unity HDRP.",
             "Where’s Bunny Adventure 1? There isn’t one. The 2 is part of the name.",
           ].join("\n\n"),
         },
@@ -238,12 +238,12 @@ export const translations = {
       detailsComingSoon: "项目详情待补充",
       games: {
         "bunny-adventure-2": {
-          description: "一款 3D 冒险游戏。玩家扮演一只兔子，在诡异的世界中探索、解谜，并躲避南瓜人的追捕。",
+          description: "一款 3D 冒险解谜游戏。好不容易逃出地洞，小兔子却闯进了一片怪异生物出没的森林。",
           tags: ["3D 冒险", "环境解谜"],
           overview: [
-            "试玩从兔子被困在洞穴里开始。固定镜头引导玩家解开开场谜题。随着探索范围扩大，镜头切换为跟随视角。玩家可以奔跑、冲刺、啃咬和拖动物体，并用这些动作探索环境、解开谜题。",
-            "南瓜人会在区域内巡逻，发现兔子后便开始追赶。检查点保存进度，视觉提示帮助玩家辨认路线和可交互的对象。",
-            "这是一个正在开发的团队项目，使用 Unity HDRP 制作，恐怖美术风格仍在完善中。",
+            "一只兔子怎么搬得动巨石？只要拖走一根树枝。开场关卡里，你用牙齿咬住树枝往后一拉，巨石就会滚进坑里，让出一条通往洞外的路。",
+            "在地洞里，我们用固定镜头把树枝和巨石放在同一个画面里，让玩家有机会发现两者的联系。出了洞，镜头跟着兔子钻进草丛。你得观察那些生物的动向，判断什么时候能悄悄溜过去，什么时候该拔腿就跑。",
+            "《Bunny Adventure 2》是我们用 Unity HDRP 合作开发的游戏，目前仍在制作中。",
             "《Bunny Adventure 1》在哪？没有第一部。这个「2」就是名字的一部分。",
           ].join("\n\n"),
         },
