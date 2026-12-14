@@ -26,6 +26,7 @@ function LanguageRouteSync() {
     : "en";
 
   useEffect(() => {
+    document.documentElement.lang = routeLanguage === "zh" ? "zh-CN" : "en";
     if (language !== routeLanguage) {
       syncLanguage(routeLanguage);
     }

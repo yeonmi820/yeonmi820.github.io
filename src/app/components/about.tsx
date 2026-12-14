@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Code2, Palette, Trophy, Users } from "lucide-react";
+import { ClipboardList, Code2, Palette, Users } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 import { translations } from "../translations";
 
@@ -19,19 +19,19 @@ export function About() {
       description: t.about.skills.development.description
     },
     {
-      icon: Trophy,
-      title: t.about.skills.leadership.title,
-      description: t.about.skills.leadership.description
+      icon: ClipboardList,
+      title: t.about.skills.coordination.title,
+      description: t.about.skills.coordination.description
     },
     {
       icon: Users,
-      title: t.about.skills.collaboration.title,
-      description: t.about.skills.collaboration.description
+      title: t.about.skills.creativity.title,
+      description: t.about.skills.creativity.description
     }
   ];
 
   return (
-    <section id="about" className="relative px-6 py-24">
+    <section id="about" className="relative scroll-mt-12 px-6 py-24">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

@@ -4,6 +4,7 @@ import { useParams, Link } from "react-router";
 import { ArrowLeft } from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { localizedPath, useLanguage } from "../contexts/LanguageContext";
+import { projects, type ProjectAssets, type ProjectCopy } from "../projects";
 import { translations } from "../translations";
 
 // 将文本中的URL转换为可点击的链接
@@ -35,91 +36,14 @@ function renderTextWithLinks(text: string) {
   });
 }
 
-// 静态数据（图片、年份等不需要翻译的部分）
-const gamesStaticData = [
-  {
-    id: 1,
-    title: "No Comment",
-    slug: "no-comment",
-    image: "/image/Nocomment1.png",
-    hoverImage: "/image/Nocomment2.png",
-    year: "2026",
-    gallery: [
-      "/image/Nocomment1.png",
-      "/image/Nocomment2.png"
-    ]
-  },
-  {
-    id: 2,
-    title: "Realm of Seasons",
-    slug: "realm-of-seasons",
-    image: "/image/seasons1.png",
-    hoverImage: "/image/seasons2.JPG",
-    year: "2025",
-    gallery: [
-      "/image/seasons1.png",
-      "/image/seasons2.JPG"
-    ]
-  },
-  {
-    id: 3,
-    title: "AVEngine",
-    slug: "avengine",
-    image: "/image/avegine1.png",
-    hoverImage: "/image/avegine2.jpg",
-    year: "2026",
-    gallery: [
-      "/image/avegine1.png",
-      "/image/avegine2.jpg"
-    ]
-  },
-  {
-    id: 4,
-    title: "MPC",
-    slug: "mpc",
-    image: "/image/MPC1.png",
-    hoverImage: "/image/MPC2.png",
-    year: "2026",
-    gallery: [
-      "/image/MPC1.png",
-      "/image/MPC3.png"
-    ]
-  },
-  {
-    id: 5,
-    title: "PHOBOS",
-    slug: "phobos",
-    image: "/image/Phobos1.png",
-    hoverImage: "/image/Phobos2.png",
-    year: "2025",
-    gallery: [
-      "/image/Phobos1.png",
-      "/image/Phobos2.png"
-    ]
-  },
-  {
-    id: 6,
-    title: "Case Study",
-    slug: "case-study",
-    image: "/image/ITT_Screen1.jpg",
-    hoverImage: "/image/ITT_Screen2.jpg",
-    year: "2025",
-    gallery: [
-      "/image/ITT_Screen1.jpg",
-      "/image/ITT_Screen2.jpg"
-    ]
-  }
-];
-
 export function WorkDetail() {
   const { slug } = useParams();
   const { language } = useLanguage();
   const t = translations[language];
 
-  const gameStatic = gamesStaticData.find(g => g.slug === slug);
-  const gameIndex = gamesStaticData.findIndex(g => g.slug === slug);
+  const project = projects.find((entry) => entry.slug === slug);
 
-  if (!gameStatic || gameIndex === -1) {
+  if (!project) {
     return (
       <div className="relative min-h-screen overflow-x-hidden bg-background">
         <Navigation />
@@ -137,11 +61,7 @@ export function WorkDetail() {
     );
   }
 
-  const gameTranslated = t.work.games[gameIndex];
-  const game = {
-    ...gameStatic,
-    ...gameTranslated
-  };
+  const game: ProjectAssets & ProjectCopy = { ...project, ...t.work.games[project.slug] };
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background">
@@ -167,18 +87,20 @@ export function WorkDetail() {
           </motion.div>
 
           {/* Hero Image */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="mb-12 rounded-lg overflow-hidden"
-          >
-            <ImageWithFallback
-              src={game.image}
-              alt={game.title}
-              className="w-full aspect-[21/9] object-cover"
-            />
-          </motion.div>
+          {game.image && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="mb-12 rounded-lg overflow-hidden"
+            >
+              <ImageWithFallback
+                src={game.image}
+                alt={game.title}
+                className="w-full aspect-[21/9] object-cover"
+              />
+            </motion.div>
+          )}
 
           {/* Title & Meta */}
           <motion.div
@@ -198,12 +120,9 @@ export function WorkDetail() {
               >
                 {game.title}
               </h1>
-              <span
-                className="text-muted-foreground"
-                style={{ fontFamily: 'var(--font-body)', fontSize: '1.125rem' }}
-              >
-                {game.year}
-              </span>
+              {game.year && (
+                <span className="text-muted-foreground text-lg">{game.year}</span>
+              )}
             </div>
 
             <div className="flex flex-wrap gap-3 mb-8">
@@ -229,138 +148,151 @@ export function WorkDetail() {
               {game.description}
             </p>
 
-            <p
-              className="text-foreground/60"
-              style={{ fontFamily: 'var(--font-body)', fontSize: '1rem' }}
-            >
-              <strong>{language === 'en' ? 'Role:' : '角色：'}</strong> {game.role}
-            </p>
+            {game.role && (
+              <p
+                className="text-foreground/60"
+                style={{ fontFamily: 'var(--font-body)', fontSize: '1rem' }}
+              >
+                <strong>{language === 'en' ? 'Role:' : '角色：'}</strong> {game.role}
+              </p>
+            )}
+            {!game.overview && (
+              <p className="text-muted-foreground">{t.work.detailsComingSoon}</p>
+            )}
           </motion.div>
 
           {/* Project Details */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="grid md:grid-cols-2 gap-12 mb-16"
-          >
-            <div>
-              <h2
-                className="mb-4"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '1.5rem',
-                  fontWeight: 500,
-                  color: 'var(--foreground)'
-                }}
-              >
-                {language === 'en' ? 'Overview' : '概述'}
-              </h2>
-              <div
-                className="text-muted-foreground"
-                style={{
-                  fontFamily: 'var(--font-body)',
-                  fontSize: '1rem',
-                  lineHeight: '1.7'
-                }}
-              >
-                {renderTextWithLinks(game.overview)}
-              </div>
-
-              {/* Full Paper Button - Only for Case Study */}
-              {gameStatic.slug === 'case-study' && (
-                <Link
-                  to={localizedPath("/case-study/full-paper", language)}
-                  className="inline-block mt-6 px-6 py-3 bg-foreground text-background rounded-lg hover:bg-foreground/90 transition-colors"
+          {game.overview && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="grid md:grid-cols-2 gap-12 mb-16"
+            >
+              <div>
+                <h2
+                  className="mb-4"
                   style={{
-                    fontFamily: 'var(--font-body)',
-                    fontSize: '0.9375rem',
-                    fontWeight: 500
+                    fontFamily: 'var(--font-display)',
+                    fontSize: '1.5rem',
+                    fontWeight: 500,
+                    color: 'var(--foreground)'
                   }}
                 >
-                  {language === 'en' ? 'Read Full Paper →' : '完整文章 →'}
-                </Link>
+                  {language === 'en' ? 'Overview' : '概述'}
+                </h2>
+                <div
+                  className="text-muted-foreground"
+                  style={{
+                    fontFamily: 'var(--font-body)',
+                    fontSize: '1rem',
+                    lineHeight: '1.7'
+                  }}
+                >
+                  {renderTextWithLinks(game.overview)}
+                </div>
+
+                {/* Full Paper Button - Only for Case Study */}
+                {game.slug === 'case-study' && (
+                  <Link
+                    to={localizedPath("/case-study/full-paper", language)}
+                    className="inline-block mt-6 px-6 py-3 bg-foreground text-background rounded-lg hover:bg-foreground/90 transition-colors"
+                    style={{
+                      fontFamily: 'var(--font-body)',
+                      fontSize: '0.9375rem',
+                      fontWeight: 500
+                    }}
+                  >
+                    {language === 'en' ? 'Read Full Paper →' : '完整文章 →'}
+                  </Link>
+                )}
+              </div>
+
+              {game.challenges && (
+                <div>
+                  <h2
+                    className="mb-4"
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      fontSize: '1.5rem',
+                      fontWeight: 500,
+                      color: 'var(--foreground)'
+                    }}
+                  >
+                    {language === 'en' ? 'Challenges' : '挑战'}
+                  </h2>
+                  <p
+                    className="text-muted-foreground"
+                    style={{
+                      fontFamily: 'var(--font-body)',
+                      fontSize: '1rem',
+                      lineHeight: '1.7'
+                    }}
+                  >
+                    {game.challenges}
+                  </p>
+                </div>
               )}
-            </div>
 
-            <div>
-              <h2
-                className="mb-4"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '1.5rem',
-                  fontWeight: 500,
-                  color: 'var(--foreground)'
-                }}
-              >
-                {language === 'en' ? 'Challenges' : '挑战'}
-              </h2>
-              <p
-                className="text-muted-foreground"
-                style={{
-                  fontFamily: 'var(--font-body)',
-                  fontSize: '1rem',
-                  lineHeight: '1.7'
-                }}
-              >
-                {game.challenges}
-              </p>
-            </div>
-
-            <div className="md:col-span-2">
-              <h2
-                className="mb-4"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '1.5rem',
-                  fontWeight: 500,
-                  color: 'var(--foreground)'
-                }}
-              >
-                {language === 'en' ? 'Solution' : '解决方案'}
-              </h2>
-              <p
-                className="text-muted-foreground"
-                style={{
-                  fontFamily: 'var(--font-body)',
-                  fontSize: '1rem',
-                  lineHeight: '1.7'
-                }}
-              >
-                {game.solution}
-              </p>
-            </div>
-          </motion.div>
+              {game.solution && (
+                <div className="md:col-span-2">
+                  <h2
+                    className="mb-4"
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      fontSize: '1.5rem',
+                      fontWeight: 500,
+                      color: 'var(--foreground)'
+                    }}
+                  >
+                    {language === 'en' ? 'Solution' : '解决方案'}
+                  </h2>
+                  <p
+                    className="text-muted-foreground"
+                    style={{
+                      fontFamily: 'var(--font-body)',
+                      fontSize: '1rem',
+                      lineHeight: '1.7'
+                    }}
+                  >
+                    {game.solution}
+                  </p>
+                </div>
+              )}
+            </motion.div>
+          )}
 
           {/* Gallery */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            <h2
-              className="mb-8"
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: '1.5rem',
-                fontWeight: 500,
-                color: 'var(--foreground)'
-              }}
+          {!!game.gallery?.length && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
             >
-              {language === 'en' ? 'Gallery' : '画廊'}
-            </h2>
-            <div className="grid md:grid-cols-2 gap-8">
-              {game.gallery.map((img, index) => (
-                <div key={index} className="rounded-lg overflow-hidden">
-                  <ImageWithFallback
-                    src={img}
-                    alt={`${game.title} screenshot ${index + 1}`}
-                    className="w-full aspect-video object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          </motion.div>
+              <h2
+                className="mb-8"
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: '1.5rem',
+                  fontWeight: 500,
+                  color: 'var(--foreground)'
+                }}
+              >
+                {language === 'en' ? 'Gallery' : '画廊'}
+              </h2>
+              <div className="grid md:grid-cols-2 gap-8">
+                {game.gallery.map((img, index) => (
+                  <div key={index} className="rounded-lg overflow-hidden">
+                    <ImageWithFallback
+                      src={img}
+                      alt={`${game.title} screenshot ${index + 1}`}
+                      className="w-full aspect-video object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          )}
         </div>
       </main>
 

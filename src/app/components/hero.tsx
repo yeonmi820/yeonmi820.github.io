@@ -14,7 +14,7 @@ export function Hero() {
   };
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center px-6">
+    <section id="hero" className="relative min-h-screen flex items-center justify-center px-6 py-24">
       <div className="max-w-5xl mx-auto text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -54,7 +54,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-muted-foreground max-w-2xl mx-auto mb-12"
+          className="text-muted-foreground max-w-2xl mx-auto mb-5"
           style={{
             fontFamily: 'var(--font-body)',
             fontSize: '1.0625rem',
@@ -63,6 +63,15 @@ export function Hero() {
         >
           {t.hero.description}
         </motion.p>
+
+        <motion.ul
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className="text-muted-foreground max-w-2xl mx-auto mb-10 space-y-1 text-[0.9375rem] leading-relaxed"
+        >
+          {t.hero.background.map((item) => <li key={item}>{item}</li>)}
+        </motion.ul>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

@@ -3,70 +3,14 @@ import { GameCard } from "../components/game-card";
 import { Hero } from "../components/hero";
 import { Navigation } from "../components/navigation";
 import { About } from "../components/about";
+import { ProfessionalExperience } from "../components/professional-experience";
 import { useLanguage } from "../contexts/LanguageContext";
+import { projects } from "../projects";
 import { translations } from "../translations";
-
-const gamesStaticData = [
-  {
-    id: 1,
-    title: "No Comment",
-    slug: "no-comment",
-    image: "/image/Nocomment1.png",
-    hoverImage: "/image/Nocomment2.png",
-    year: "2026"
-  },
-  {
-    id: 2,
-    title: "Realm of Seasons",
-    slug: "realm-of-seasons",
-    image: "/image/seasons1.png",
-    hoverImage: "/image/seasons2.JPG",
-    year: "2025"
-  },
-  {
-    id: 3,
-    title: "AVEngine",
-    slug: "avengine",
-    image: "/image/avegine1.png",
-    hoverImage: "/image/avegine2.jpg",
-    year: "2026"
-  },
-  {
-    id: 4,
-    title: "MPC",
-    slug: "mpc",
-    image: "/image/MPC1.png",
-    hoverImage: "/image/MPC3.png",
-    year: "2026"
-  },
-  {
-    id: 5,
-    title: "PHOBOS",
-    slug: "phobos",
-    image: "/image/Phobos1.png",
-    hoverImage: "/image/Phobos2.png",
-    year: "2025"
-  },
-  {
-    id: 6,
-    title: "Case Study",
-    slug: "case-study",
-    image: "/image/ITT_Screen1.jpg",
-    hoverImage: "/image/ITT_Screen2.jpg",
-    year: "2025"
-  }
-];
 
 export function Home() {
   const { language } = useLanguage();
   const t = translations[language];
-
-  const games = gamesStaticData.map((gameStatic, index) => ({
-    ...gameStatic,
-    description: t.work.games[index].description,
-    tags: t.work.games[index].tags,
-    role: t.work.games[index].role
-  }));
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-background">
@@ -76,7 +20,7 @@ export function Home() {
         <Hero />
 
         {/* Games Showcase */}
-        <section id="work" className="relative px-6 py-24">
+        <section id="work" className="relative scroll-mt-12 px-6 py-24">
           <div className="max-w-7xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -96,14 +40,19 @@ export function Home() {
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
-              {games.map((game, index) => (
-                <GameCard key={game.id} game={game} index={index} />
+              {projects.map((project, index) => (
+                <GameCard
+                  key={project.slug}
+                  game={{ ...project, ...t.work.games[project.slug] }}
+                  index={index}
+                />
               ))}
             </div>
           </div>
         </section>
 
         <About />
+        <ProfessionalExperience />
       </main>
 
       {/* Footer */}

@@ -16,6 +16,13 @@ import { translations } from "../translations";
 export function Resume() {
   const { language } = useLanguage();
   const t = translations[language];
+  const { samsung } = t.experience;
+  const competencies = [
+    { title: t.resume.languagesSkill, content: t.resume.skillsContent.languages },
+    { title: t.resume.enginesTools, content: t.resume.skillsContent.engines },
+    { title: t.resume.designWorkflows, content: t.resume.skillsContent.design },
+    { title: t.resume.productionSkills, content: t.resume.skillsContent.production },
+  ];
   const contact = {
     email: "gusyancu@student.gu.se",
     website: "https://yeonmi820.github.io",
@@ -28,158 +35,116 @@ export function Resume() {
       <style>{`
         @page {
           size: A4;
-          margin: 0;
+          margin: 12mm;
         }
 
         @media print {
-          * {
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-            color-adjust: exact !important;
+          html, body, #root {
+            height: auto !important;
           }
 
-          nav, footer, button {
-            display: none !important;
-          }
-
-          .print-hide {
-            display: none !important;
-          }
-
-          body, html {
-            margin: 0 !important;
-            padding: 0 !important;
-            font-size: 11pt !important;
-            background: var(--background) !important;
-            width: 100% !important;
-            height: 100% !important;
-          }
-
-          main {
-            padding-top: 8mm !important;
-            padding-bottom: 0 !important;
-            padding-left: 0 !important;
-            padding-right: 0 !important;
+          body, .resume-print-root {
+            background: white !important;
           }
 
           .resume-print-root {
-            background: var(--background) !important;
+            min-height: 0;
+            overflow: visible;
           }
 
-          .max-w-4xl {
-            width: 210mm !important;
-            max-width: 210mm !important;
-            min-height: 297mm !important;
-            box-sizing: border-box !important;
-            padding: 11mm 5mm 6mm 5mm !important;
-            margin: 0 auto !important;
-            zoom: 0.90;
-            transform-origin: top center;
-            background: var(--background) !important;
+          .resume-print-root :is(nav, footer, button, .print-hide) {
+            display: none !important;
+          }
+
+          .resume-print-root main {
+            padding: 0;
+          }
+
+          .resume-print-root :is(.resume-header, .resume-left-col, .resume-right-col) {
+            opacity: 1 !important;
+            transform: none !important;
           }
 
           .resume-header {
-            margin-bottom: 1mm !important;
+            margin-bottom: 4mm;
           }
 
-          .resume-summary {
-            margin-bottom: 3mm !important;
+          .resume-header .border-b {
+            margin-bottom: 2mm;
+            padding-bottom: 2mm;
+          }
+
+          .resume-header .flex-wrap {
+            gap: 1mm 4mm;
+            margin-bottom: 2mm;
           }
 
           .resume-main-grid {
-            display: grid !important;
-            grid-template-columns: minmax(0, 0.95fr) minmax(0, 2.05fr) !important;
-            gap: 4mm !important;
-            align-items: start !important;
-            margin-top: 2.5mm !important;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+            gap: 5mm;
+            align-items: start;
           }
 
-          .resume-left-col {
-            grid-column: 1 !important;
-            min-width: 0 !important;
+          .resume-main-grid :is(.resume-left-col, .resume-right-col) {
+            display: flex;
+            flex-direction: column;
+            gap: 4mm;
+            grid-column: auto;
           }
 
-          .resume-right-col {
-            grid-column: 2 !important;
-            min-width: 0 !important;
+          .resume-main-grid section {
+            margin: 0;
           }
 
-          h1 {
-            font-size: 2rem !important;
-            margin-bottom: 0.25rem !important;
-          }
-
-          h2 {
-            font-size: 1rem !important;
-            margin-top: 0.25rem !important;
-          }
-
-          h3 {
-            font-size: 0.7rem !important;
-            margin-bottom: 0.5rem !important;
-            padding-bottom: 0.25rem !important;
-          }
-
-          h4 {
-            font-size: 0.8rem !important;
-            margin-bottom: 0.25rem !important;
-          }
-
-          p, li, span, div {
-            font-size: 0.75rem !important;
-            line-height: 1.4 !important;
-          }
-
-          .mb-12, .mb-8, .mb-6 {
-            margin-bottom: 0.75rem !important;
-          }
-
-          .space-y-10 > * + * {
-            margin-top: 1.5rem !important;
-          }
-
-          .space-y-4 > * + * {
-            margin-top: 0.5rem !important;
-          }
-
-          .space-y-2 > * + * {
-            margin-top: 0.25rem !important;
-          }
-
-          .gap-12 {
-            gap: 1rem !important;
-          }
-
-          .gap-6 {
-            gap: 0.5rem !important;
-          }
-
-          .gap-4 {
-            gap: 0.25rem !important;
-          }
-
-          .py-12, .py-6, .py-3 {
-            padding-top: 0.25rem !important;
-            padding-bottom: 0.25rem !important;
-          }
-
-          .px-6 {
-            padding-left: 0 !important;
-            padding-right: 0 !important;
-          }
-
-          ul {
-            margin-top: 0.5rem !important;
-            margin-bottom: 0.5rem !important;
-          }
-
-          li {
-            margin-bottom: 0.25rem !important;
-          }
-
-          section, .mb-8, .mb-6 {
+          .resume-main-grid section > div {
             break-inside: avoid;
-            page-break-inside: avoid;
+          }
+
+          .resume-main-grid :is(.mb-8, .mb-6) {
+            margin-bottom: 2.5mm;
+          }
+
+          .resume-print-root .text-muted-foreground {
+            color: #3c3c3c;
+          }
+
+          .resume-print-root :is(p, li, span, .resume-header .flex-wrap > div) {
+            font-size: 9.5pt !important;
+            line-height: 1.33 !important;
+          }
+
+          .resume-print-root h1 {
+            font-size: 26pt !important;
+            line-height: 1.1;
+          }
+
+          .resume-print-root h2 {
+            font-size: 11pt !important;
+            margin-top: 1mm;
+          }
+
+          .resume-print-root h3 {
+            font-size: 10pt !important;
+            margin-bottom: 2mm;
+            padding-bottom: 1mm;
+            break-after: avoid;
+          }
+
+          .resume-print-root h4 {
+            font-size: 10pt !important;
+            line-height: 1.3;
+          }
+
+          .resume-main-grid .italic {
+            margin-bottom: 1mm;
+          }
+
+          .resume-main-grid .space-y-2 > :not(:last-child) {
+            margin-block-end: 0.6mm;
+          }
+
+          .resume-main-grid .space-y-4 > :not(:last-child) {
+            margin-block-end: 2mm;
           }
         }
       `}</style>
@@ -303,7 +268,7 @@ export function Resume() {
 
             {/* Professional Summary */}
             <p
-              className="text-muted-foreground resume-summary"
+              className="text-muted-foreground"
               style={{
                 fontFamily: "var(--font-body)",
                 fontSize: "0.9375rem",
@@ -338,69 +303,18 @@ export function Resume() {
                   {t.resume.education}
                 </h3>
 
-                <div className="mb-6">
-                  <h4
-                    style={{
-                      fontFamily: "var(--font-body)",
-                      fontSize: "0.875rem",
-                      fontWeight: 600,
-                      color: "var(--foreground)",
-                    }}
-                  >
-                    {t.resume.educationContent.msc.degree}
-                  </h4>
-                  <p
-                    className="text-muted-foreground mt-1"
-                    style={{
-                      fontFamily: "var(--font-body)",
-                      fontSize: "0.75rem",
-                    }}
-                  >
-                    {t.resume.educationContent.msc.school}
-                  </p>
-                  <p
-                    className="text-muted-foreground mt-0.5"
-                    style={{
-                      fontFamily: "var(--font-body)",
-                      fontSize: "0.75rem",
-                    }}
-                  >
-                    {t.resume.educationContent.msc.location} |{" "}
-                    {t.resume.educationContent.msc.period}
-                  </p>
-                </div>
-
-                <div>
-                  <h4
-                    style={{
-                      fontFamily: "var(--font-body)",
-                      fontSize: "0.875rem",
-                      fontWeight: 600,
-                      color: "var(--foreground)",
-                    }}
-                  >
-                    {t.resume.educationContent.bsc.degree}
-                  </h4>
-                  <p
-                    className="text-muted-foreground mt-1"
-                    style={{
-                      fontFamily: "var(--font-body)",
-                      fontSize: "0.75rem",
-                    }}
-                  >
-                    {t.resume.educationContent.bsc.school}
-                  </p>
-                  <p
-                    className="text-muted-foreground mt-0.5"
-                    style={{
-                      fontFamily: "var(--font-body)",
-                      fontSize: "0.75rem",
-                    }}
-                  >
-                    {t.resume.educationContent.bsc.location} |{" "}
-                    {t.resume.educationContent.bsc.period}
-                  </p>
-                </div>
+                {t.resume.educationContent.map((entry) => (
+                  <div key={entry.school} className="mb-6 last:mb-0">
+                    <h4 className="text-sm font-semibold">{entry.degree}</h4>
+                    <p className="text-muted-foreground mt-1 text-xs">{entry.school}</p>
+                    <p className="text-muted-foreground mt-0.5 text-xs">
+                      {entry.location && `${entry.location} | `}{entry.period}
+                    </p>
+                    {entry.note && (
+                      <p className="text-muted-foreground mt-0.5 text-xs">{entry.note}</p>
+                    )}
+                  </div>
+                ))}
               </section>
 
               {/* Skills */}
@@ -419,102 +333,21 @@ export function Resume() {
                 </h3>
 
                 <div className="space-y-4">
-                  <div>
-                    <h4
-                      className="mb-1"
-                      style={{
-                        fontFamily: "var(--font-body)",
-                        fontSize: "0.75rem",
-                        fontWeight: 600,
-                        color: "var(--foreground)",
-                      }}
-                    >
-                      {t.resume.languagesSkill}
-                    </h4>
-                    <ul
-                      className="text-muted-foreground text-sm whitespace-pre-line"
-                      style={{ fontFamily: "var(--font-body)" }}
-                    >
-                      {language === "en"
-                        ? "Chinese — Native\nKorean - Native\nEnglish — Fluent (IELTS 7.0)"
-                        : t.resume.skillsContent.languages}
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h4
-                      className="mb-1"
-                      style={{
-                        fontFamily: "var(--font-body)",
-                        fontSize: "0.75rem",
-                        fontWeight: 600,
-                        color: "var(--foreground)",
-                      }}
-                    >
-                      {language === "en"
-                        ? "Technical Skills"
-                        : "技术能力"}
-                    </h4>
-                    <div
-                      className="text-muted-foreground"
-                      style={{
-                        fontFamily: "var(--font-body)",
-                        fontSize: "0.875rem",
-                      }}
-                    >
-                      {language === "en"
-                        ? "Programming: C, C++\nEngines: Unity, UE5 - Editor\nTools: Git, Jira"
-                        : t.resume.skillsContent.engines}
+                  {competencies.map(({ title, content }) => (
+                    <div key={title}>
+                      <h4 className="mb-1 text-xs font-semibold">{title}</h4>
+                      <p className="text-muted-foreground text-sm whitespace-pre-line">{content}</p>
                     </div>
+                  ))}
 
-                    {language === "zh" && (
-                      <div>
-                        <h4
-                          className="mb-1"
-                          style={{
-                            fontFamily: "var(--font-body)",
-                            fontSize: "0.75rem",
-                            fontWeight: 600,
-                            color: "var(--foreground)",
-                          }}
-                        >
-                          游戏时长
-                        </h4>
-                        <p
-                          className="text-muted-foreground whitespace-pre-line"
-                          style={{
-                            fontFamily: "var(--font-body)",
-                            fontSize: "0.875rem",
-                          }}
-                        >
-                          Valorant: 510h+{"\n"}Apex Legends: 245h+{"\n"}Splatoon 3: 145h+
-                        </p>
-                      </div>
-                    )}
-                  </div>
-
-                  <div>
-                    <h4
-                      className="mb-1"
-                      style={{
-                        fontFamily: "var(--font-body)",
-                        fontSize: "0.75rem",
-                        fontWeight: 600,
-                        color: "var(--foreground)",
-                      }}
-                    >
-                      {t.resume.designWorkflows}
-                    </h4>
-                    <p
-                      className="text-muted-foreground"
-                      style={{
-                        fontFamily: "var(--font-body)",
-                        fontSize: "0.875rem",
-                      }}
-                    >
-                      {t.resume.skillsContent.design}
-                    </p>
-                  </div>
+                  {language === "zh" && (
+                    <div>
+                      <h4 className="mb-1 text-xs font-semibold">游戏时长</h4>
+                      <p className="text-muted-foreground text-sm whitespace-pre-line">
+                        Valorant: 510h+{"\n"}Apex Legends: 245h+{"\n"}Splatoon 3: 145h+
+                      </p>
+                    </div>
+                  )}
                 </div>
               </section>
 
@@ -559,13 +392,69 @@ export function Resume() {
               </section>
             </motion.div>
 
-            {/* Right Column: Projects & Experience */}
+            {/* Right Column: Experience & Projects */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
               className="md:col-span-2 space-y-10 resume-right-col"
             >
+              {/* Experience */}
+              <section>
+                <h3
+                  className="mb-6 pb-3 border-b border-border uppercase tracking-wider"
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    fontSize: "0.75rem",
+                    fontWeight: 600,
+                    color: "var(--foreground)",
+                    letterSpacing: "0.1em",
+                  }}
+                >
+                  {t.resume.experience}
+                </h3>
+
+                {language === "zh" && (
+                  <div className="mb-8">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-2 mb-2">
+                      <h4 style={{ fontFamily: "var(--font-display)", fontSize: "1rem", fontWeight: 600, color: "var(--foreground)" }}>
+                        社交媒体内容创作（实习）
+                      </h4>
+                      <span className="text-muted-foreground" style={{ fontFamily: "var(--font-body)", fontSize: "0.75rem", fontWeight: 500 }}>
+                        2025.05 – 2025.08
+                      </span>
+                    </div>
+                    <p className="text-muted-foreground italic mb-3" style={{ fontFamily: "var(--font-body)", fontSize: "0.75rem" }}>
+                      Sparkler Global Discoveries | 中国 远程
+                    </p>
+                    <ul className="list-disc list-outside ml-5 space-y-2">
+                      <li className="text-muted-foreground" style={{ fontFamily: "var(--font-body)", fontSize: "0.875rem", lineHeight: "1.6" }}>
+                        围绕北欧文化与中国少数民族文化主题，策划并撰写公众号文章，剪辑制作短视频内容，同时完成小红书平台相关平面设计工作，有效融合多元文化元素，提升内容传播力与视觉表现力。
+                      </li>
+                    </ul>
+                  </div>
+                )}
+
+                <div>
+                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-2 mb-2">
+                    <h4 className="font-semibold" style={{ fontFamily: "var(--font-display)" }}>
+                      {samsung.role}
+                    </h4>
+                    <span className="text-muted-foreground text-xs font-medium">{samsung.period}</span>
+                  </div>
+                  <p className="text-muted-foreground italic mb-3 text-xs">
+                    {samsung.company} | {samsung.location}
+                  </p>
+                  <ul className="list-disc list-outside ml-5 space-y-2">
+                    {samsung.responsibilities.map((responsibility) => (
+                      <li key={responsibility} className="text-muted-foreground text-sm leading-relaxed">
+                        {responsibility}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+
               {/* Projects */}
               <section>
                 <h3
@@ -581,60 +470,7 @@ export function Resume() {
                   {t.resume.selectedProjects}
                 </h3>
 
-                {/* Project 1: No Comment */}
-                {language === "zh" && (
-                  <div className="mb-8">
-                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-2 mb-2">
-                      <h4 style={{ fontFamily: "var(--font-display)", fontSize: "1rem", fontWeight: 600, color: "var(--foreground)" }}>
-                        No Comment
-                      </h4>
-                      <span className="text-muted-foreground" style={{ fontFamily: "var(--font-body)", fontSize: "0.75rem", fontWeight: 500 }}>
-                        Global Game Jam 2026 | 48小时 | 5人团队
-                      </span>
-                    </div>
-                    <p className="text-muted-foreground italic mb-3" style={{ fontFamily: "var(--font-body)", fontSize: "0.75rem" }}>
-                      讽刺题材解谜游戏（主题：Mask）| 游戏设计师，机制负责人
-                    </p>
-                    <ul className="list-disc list-outside ml-5 space-y-2">
-                      <li className="text-muted-foreground" style={{ fontFamily: "var(--font-body)", fontSize: "0.875rem", lineHeight: "1.6" }}>
-                        主导核心机制：玩家拖动不同形状的黑框覆盖文件，多个黑框重叠的区域会被消除，把“涂黑审查”变成解谜玩法。
-                      </li>
-                      <li className="text-muted-foreground" style={{ fontFamily: "var(--font-body)", fontSize: "0.875rem", lineHeight: "1.6" }}>
-                        将主菜单设计成隐形教程：玩家必须利用重叠规则拼出 START 按钮才能开始游戏。
-                      </li>
-                    </ul>
-                  </div>
-                )}
-
-                {/* Project 2: PHOBOS */}
-                {language === "zh" && (
-                  <div className="mb-8">
-                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-2 mb-2">
-                      <h4 style={{ fontFamily: "var(--font-display)", fontSize: "1rem", fontWeight: 600, color: "var(--foreground)" }}>
-                        PHOBOS
-                      </h4>
-                      <span className="text-muted-foreground" style={{ fontFamily: "var(--font-body)", fontSize: "0.75rem", fontWeight: 500 }}>
-                        48小时 Game Jam | 5人团队
-                      </span>
-                    </div>
-                    <p className="text-muted-foreground italic mb-3" style={{ fontFamily: "var(--font-body)", fontSize: "0.75rem" }}>
-                      卡牌叙事太空恐怖游戏 | 游戏设计师 | Spooky Jam 2025 最佳主题奖
-                    </p>
-                    <ul className="list-disc list-outside ml-5 space-y-2">
-                      <li className="text-muted-foreground" style={{ fontFamily: "var(--font-body)", fontSize: "0.875rem", lineHeight: "1.6" }}>
-                        提出核心概念：在星球上搜刮物资修复飞船，同时 San 值（理智）不断下降。
-                      </li>
-                      <li className="text-muted-foreground" style={{ fontFamily: "var(--font-body)", fontSize: "0.875rem", lineHeight: "1.6" }}>
-                        设计数值系统，调校加权卡牌概率，平衡资源获取、San 值损失与恢复。
-                      </li>
-                      <li className="text-muted-foreground" style={{ fontFamily: "var(--font-body)", fontSize: "0.875rem", lineHeight: "1.6" }}>
-                        设计分支剧情树和卡牌触发的恐怖事件（事件文本借助 AI 辅助撰写）。
-                      </li>
-                    </ul>
-                  </div>
-                )}
-
-                {/* Project 1: AVEngine */}
+                {/* AVEngine */}
                 <div className="mb-8">
                   <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-2 mb-2">
                     <h4
@@ -681,7 +517,7 @@ export function Resume() {
                       }}
                     >
                       {language === "en"
-                        ? "Co-architected the engine's overall modular framework alongside a cross-functional team, establishing a robust foundation for building and integrating diverse subsystems."
+                        ? "Co-designed the modular engine architecture with a cross-functional team."
                         : "与小组成员共同设计模块化架构，负责实现输入与相机系统，并基于完整引擎 API 开发交付可玩的 3D Demo。"}
                     </li>
                     <li
@@ -693,7 +529,7 @@ export function Resume() {
                       }}
                     >
                       {language === "en"
-                        ? "Engineered the Input and Camera systems from scratch, executing complex cross-module integration with the Scene Graph and Rendering pipeline to ensure precise viewport control and responsive interactions."
+                        ? "Built the input and camera systems and integrated them with the scene graph and rendering pipeline."
                         : "设计了输入和相机系统，执行与场景图和渲染管线的复杂跨模块集成，确保精确的视口控制和响应式交互。"}
                     </li>
                     <li
@@ -705,13 +541,13 @@ export function Resume() {
                       }}
                     >
                       {language === "en"
-                        ? "Worked closely within a cross-functional team, developing a playable 3D game demo utilizing the complete engine API, demonstrating comprehensive technical understanding of all core modules and validating end-to-end engine stability."
+                        ? "Built a playable 3D demo with the engine API to validate the integrated engine."
                         : "在来自不同国家的小组成员密切合作，开发了一个使用完整引擎API的可玩3D游戏演示。"}
                     </li>
                   </ul>
                 </div>
 
-{/* Project 2: Digital Game */}
+                {/* MPC */}
                 <div className="mb-8">
                   <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-2 mb-2">
                     <h4
@@ -722,7 +558,7 @@ export function Resume() {
                         color: "var(--foreground)",
                       }}
                     >
-                      {language === "en" ? "MPC" : "MPC"}
+                      MPC
                     </h4>
                     <span
                       className="text-muted-foreground"
@@ -756,7 +592,7 @@ export function Resume() {
                       }}
                     >
                       {language === "en"
-                        ? "Designed core mechanics for a deterministic puzzle game, successfully translating initial paper prototypes into a digital step-by-step simulation focused on planning and execution."
+                        ? "Designed the core mechanics and turned a paper prototype into a deterministic, turn-based digital game."
                         : "设计了确定性解谜游戏的核心机制，将最初的纸面原型成功转化为聚焦于“预计划与执行”的数字步进式模拟系统。"}
                     </li>
                     <li
@@ -768,7 +604,7 @@ export function Resume() {
                       }}
                     >
                       {language === "en"
-                        ? "Developed an indirect control system using modular \"mask\" abilities, crafting progressive level designs that guide players to solve puzzles through emergent systemic interactions."
+                        ? "Designed levels that teach players to alter NPC behavior through modular mask abilities."
                         : "开发了基于模块化“面具”的间接控制系统，通过渐进式的关卡设计，引导玩家利用涌现式系统交互来解决谜题。"}
                     </li>
                     <li
@@ -780,13 +616,13 @@ export function Resume() {
                       }}
                     >
                       {language === "en"
-                        ? "Iterated rapidly within a cross-functional Scrum team, utilizing playtest feedback to balance the difficulty curve and seamlessly integrate game assets."
+                        ? "Used playtest feedback to tune the difficulty curve and integrated assets with a cross-functional Scrum team."
                         : "在跨职能Scrum团队中进行高频敏捷迭代，利用玩家试玩反馈来平滑难度曲线，并无缝集成游戏美术与资产。"}
                     </li>
                   </ul>
                 </div>
 
-                {/* Project 3: Board Game */}
+                {/* Realm of Seasons */}
                 <div className="mb-8">
                   <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-2 mb-2">
                     <h4
@@ -831,8 +667,8 @@ export function Resume() {
                       }}
                     >
                       {language === "en"
-                        ? "Created an original board game focusing on card- based area control and complex card effect. Integrated seasonal mechanics and resource systems to drive meaningful player decisions and dynamic interactions."
-                        : "设计区域控制桌游，包含四个不对称的季节阵营；通过 10 次以上试玩，把相互克制的卡牌效果调成自平衡系统。"}
+                        ? "Designed a card-based area-control game with four asymmetric seasonal factions and resource systems."
+                        : "设计包含四个不对称季节阵营和资源系统的卡牌区域控制桌游。"}
                     </li>
                     <li
                       className="text-muted-foreground"
@@ -843,127 +679,65 @@ export function Resume() {
                       }}
                     >
                       {language === "en"
-                        ? "Implemented interdependent card abilities with built-in counterplay, enabling players to strategically respond to opponents and creating a self-balancing gameplay system."
-                        : "通过 10 次以上试玩，把相互克制的卡牌效果调成自平衡系统。"}
+                        ? "Balanced card abilities and counterplay through more than 10 playtests."
+                        : "通过 10 次以上试玩，平衡相互克制的卡牌效果。"}
                     </li>
                   </ul>
                 </div>
-              </section>
-
-              {/* Experience */}
-              <section>
-                <h3
-                  className="mb-6 pb-3 border-b border-border uppercase tracking-wider"
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontSize: "0.75rem",
-                    fontWeight: 600,
-                    color: "var(--foreground)",
-                    letterSpacing: "0.1em",
-                  }}
-                >
-                  {t.resume.experience}
-                </h3>
-
+                {/* No Comment */}
                 {language === "zh" && (
                   <div className="mb-8">
                     <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-2 mb-2">
                       <h4 style={{ fontFamily: "var(--font-display)", fontSize: "1rem", fontWeight: 600, color: "var(--foreground)" }}>
-                        社交媒体内容创作（实习）
+                        No Comment
                       </h4>
                       <span className="text-muted-foreground" style={{ fontFamily: "var(--font-body)", fontSize: "0.75rem", fontWeight: 500 }}>
-                        2025.05 – 2025.08
+                        Global Game Jam 2026 | 48小时 | 5人团队
                       </span>
                     </div>
                     <p className="text-muted-foreground italic mb-3" style={{ fontFamily: "var(--font-body)", fontSize: "0.75rem" }}>
-                      Sparkler Global Discoveries | 中国 远程
+                      讽刺题材解谜游戏（主题：Mask）| 游戏设计师，机制负责人
                     </p>
                     <ul className="list-disc list-outside ml-5 space-y-2">
                       <li className="text-muted-foreground" style={{ fontFamily: "var(--font-body)", fontSize: "0.875rem", lineHeight: "1.6" }}>
-                        围绕北欧文化与中国少数民族文化主题，策划并撰写公众号文章，剪辑制作短视频内容，同时完成小红书平台相关平面设计工作，有效融合多元文化元素，提升内容传播力与视觉表现力。
+                        主导核心机制：玩家拖动不同形状的黑框覆盖文件，多个黑框重叠的区域会被消除，把“涂黑审查”变成解谜玩法。
+                      </li>
+                      <li className="text-muted-foreground" style={{ fontFamily: "var(--font-body)", fontSize: "0.875rem", lineHeight: "1.6" }}>
+                        将主菜单设计成隐形教程：玩家必须利用重叠规则拼出 START 按钮才能开始游戏。
                       </li>
                     </ul>
                   </div>
                 )}
 
-                <div>
-                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-2 mb-2">
-                    <h4
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontSize: "1rem",
-                        fontWeight: 600,
-                        color: "var(--foreground)",
-                      }}
-                    >
-                      {language === "en"
-                        ? "Bridge System Engineer"
-                        : "Bridge System Engineer"}
-                    </h4>
-                    <span
-                      className="text-muted-foreground"
-                      style={{
-                        fontFamily: "var(--font-body)",
-                        fontSize: "0.75rem",
-                        fontWeight: 500,
-                      }}
-                    >
-                      {language === "en"
-                        ? "Mar 2024 - Sep 2024"
-                        : "2024年3月 - 2024年9月"}
-                    </span>
+                {/* PHOBOS */}
+                {language === "zh" && (
+                  <div className="mb-8">
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-2 mb-2">
+                      <h4 style={{ fontFamily: "var(--font-display)", fontSize: "1rem", fontWeight: 600, color: "var(--foreground)" }}>
+                        PHOBOS
+                      </h4>
+                      <span className="text-muted-foreground" style={{ fontFamily: "var(--font-body)", fontSize: "0.75rem", fontWeight: 500 }}>
+                        48小时 Game Jam | 5人团队
+                      </span>
+                    </div>
+                    <p className="text-muted-foreground italic mb-3" style={{ fontFamily: "var(--font-body)", fontSize: "0.75rem" }}>
+                      卡牌叙事太空恐怖游戏 | 游戏设计师 | Spooky Jam 2025 最佳主题奖
+                    </p>
+                    <ul className="list-disc list-outside ml-5 space-y-2">
+                      <li className="text-muted-foreground" style={{ fontFamily: "var(--font-body)", fontSize: "0.875rem", lineHeight: "1.6" }}>
+                        提出核心概念：在星球上搜刮物资修复飞船，同时 San 值（理智）不断下降。
+                      </li>
+                      <li className="text-muted-foreground" style={{ fontFamily: "var(--font-body)", fontSize: "0.875rem", lineHeight: "1.6" }}>
+                        设计数值系统，调校加权卡牌概率，平衡资源获取、San 值损失与恢复。
+                      </li>
+                      <li className="text-muted-foreground" style={{ fontFamily: "var(--font-body)", fontSize: "0.875rem", lineHeight: "1.6" }}>
+                        设计分支剧情树和卡牌触发的恐怖事件（事件文本借助 AI 辅助撰写）。
+                      </li>
+                    </ul>
                   </div>
-                  <p
-                    className="text-muted-foreground italic mb-3"
-                    style={{
-                      fontFamily: "var(--font-body)",
-                      fontSize: "0.75rem",
-                    }}
-                  >
-                    {language === "en"
-                      ? "Samsung SDS | Xi'an, China"
-                      : "三星数据系统有限公司 | 中国西安"}
-                  </p>
-                  <ul className="list-disc list-outside ml-5 space-y-2">
-                    <li
-                      className="text-muted-foreground"
-                      style={{
-                        fontFamily: "var(--font-body)",
-                        fontSize: "0.875rem",
-                        lineHeight: "1.6",
-                      }}
-                    >
-                      {language === "en"
-                        ? "Acted as a technical liaison between local teams and Korean HQ, translating technical documentation and facilitating cross-border engineering meetings."
-                        : "担任本地团队与韩国总部之间的技术桥梁（翻译技术文档、组织跨国工程会议）；调试并测试全球售后模块（SQL）。"}
-                    </li>
-                    <li
-                      className="text-muted-foreground"
-                      style={{
-                        fontFamily: "var(--font-body)",
-                        fontSize: "0.875rem",
-                        lineHeight: "1.6",
-                      }}
-                    >
-                      {language === "en"
-                        ? "Diagnosed and resolved software system issues for the global after-sales module through code debugging, software testing, and SQL development."
-                        : "对全球客户关于系统运营过程中出现的问题提供支持。"}
-                    </li>
-                    <li
-                      className="text-muted-foreground"
-                      style={{
-                        fontFamily: "var(--font-body)",
-                        fontSize: "0.875rem",
-                        lineHeight: "1.6",
-                      }}
-                    >
-                      {language === "en"
-                        ? "Collaborated directly with developers to troubleshoot live-system operational bugs, ensuring stable and robust support for global end-users."
-                        : "与开发配合，共同解决系统运营过程中出现的问题。"}
-                    </li>
-                  </ul>
-                </div>
+                )}
               </section>
+
             </motion.div>
           </div>
         </div>

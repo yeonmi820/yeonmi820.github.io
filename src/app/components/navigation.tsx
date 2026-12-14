@@ -9,7 +9,7 @@ export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const isHomePage = location.pathname === "/" || location.pathname === "/cn";
+  const isHomePage = ["/", "/cn", "/cn/"].includes(location.pathname);
   const { language, toggleLanguage } = useLanguage();
   const t = translations[language];
   const homePath = localizedPath("/", language);
@@ -40,10 +40,11 @@ export function Navigation() {
           : 'bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 py-6">
-        <div className="flex justify-between items-center">
+      <div className="max-w-7xl mx-auto px-6 py-4 sm:py-6">
+        <div className="flex flex-wrap justify-between items-center gap-x-4 gap-y-2">
           <Link
             to={homePath}
+            className="shrink-0"
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: '1.25rem',
@@ -54,20 +55,20 @@ export function Navigation() {
             {t.nav.portfolio}
           </Link>
 
-          <div className="flex gap-8 items-center">
+          <div className="flex flex-wrap gap-x-2 gap-y-2 items-center text-sm sm:gap-x-6 sm:text-base lg:gap-x-8">
             {isHomePage ? (
               <>
                 {[
                   { name: t.nav.work, id: 'work' },
-                  { name: t.nav.about, id: 'about' }
+                  { name: t.nav.about, id: 'about' },
+                  { name: t.nav.experience, id: 'experience' }
                 ].map((item) => (
                   <button
                     key={item.name}
                     onClick={() => scrollToSection(item.id)}
-                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    className="text-sm sm:text-base text-muted-foreground hover:text-foreground transition-colors"
                     style={{
                       fontFamily: 'var(--font-body)',
-                      fontSize: '1rem',
                       fontWeight: 400
                     }}
                   >
@@ -79,7 +80,6 @@ export function Navigation() {
                   className="text-muted-foreground hover:text-foreground transition-colors"
                   style={{
                     fontFamily: 'var(--font-body)',
-                    fontSize: '1rem',
                     fontWeight: 400
                   }}
                 >
@@ -92,7 +92,6 @@ export function Navigation() {
                 className="text-muted-foreground hover:text-foreground transition-colors"
                 style={{
                   fontFamily: 'var(--font-body)',
-                  fontSize: '1rem',
                   fontWeight: 400
                 }}
               >
@@ -106,10 +105,9 @@ export function Navigation() {
                 toggleLanguage();
                 navigate(localizedPath(location.pathname, nextLanguage));
               }}
-              className="text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2 ml-2"
+              className="text-sm sm:text-base text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1 sm:gap-2 sm:ml-2"
               style={{
                 fontFamily: 'var(--font-body)',
-                fontSize: '1rem',
                 fontWeight: 400
               }}
             >

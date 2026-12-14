@@ -3,21 +3,11 @@ import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { Link } from "react-router";
 import { useState } from "react";
 import { localizedPath, useLanguage } from "../contexts/LanguageContext";
-
-interface Game {
-  id: number;
-  title: string;
-  slug: string;
-  description: string;
-  image: string;
-  hoverImage: string;
-  tags: string[];
-  year: string;
-  role: string;
-}
+import type { ProjectAssets, ProjectCopy } from "../projects";
+import { translations } from "../translations";
 
 interface GameCardProps {
-  game: Game;
+  game: ProjectAssets & ProjectCopy;
   index: number;
 }
 
@@ -36,17 +26,23 @@ export function GameCard({ game, index }: GameCardProps) {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <Link to={workPath} className="block">
+      <Link to={workPath} className="block" aria-label={game.title}>
         <div className="mb-6 overflow-hidden rounded relative">
           <motion.div
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.4 }}
           >
-            <ImageWithFallback
-              src={isHovered ? game.hoverImage : game.image}
-              alt={game.title}
-              className="w-full aspect-[4/3] object-cover transition-opacity duration-500"
-            />
+            {game.image ? (
+              <ImageWithFallback
+                src={isHovered && game.hoverImage ? game.hoverImage : game.image}
+                alt={game.title}
+                className="w-full aspect-[4/3] object-cover transition-opacity duration-500"
+              />
+            ) : (
+              <div className="w-full aspect-[4/3] grid place-items-center bg-muted px-4 text-center text-muted-foreground text-sm">
+                {translations[language].work.detailsComingSoon}
+              </div>
+            )}
           </motion.div>
         </div>
       </Link>
@@ -66,15 +62,9 @@ export function GameCard({ game, index }: GameCardProps) {
               {game.title}
             </h3>
           </Link>
-          <span
-            className="text-muted-foreground shrink-0"
-            style={{
-              fontFamily: 'var(--font-body)',
-              fontSize: '0.875rem'
-            }}
-          >
-            {game.year}
-          </span>
+          {game.year && (
+            <span className="text-muted-foreground shrink-0 text-sm">{game.year}</span>
+          )}
         </div>
 
         <p
@@ -88,17 +78,11 @@ export function GameCard({ game, index }: GameCardProps) {
           {game.description}
         </p>
 
-        <div className="pt-2">
-          <span
-            className="text-foreground/60 block mb-1"
-            style={{
-              fontFamily: 'var(--font-body)',
-              fontSize: '0.875rem'
-            }}
-          >
+        {game.role && (
+          <p className="text-foreground/60 mb-1 pt-2 text-sm">
             {game.role}
-          </span>
-        </div>
+          </p>
+        )}
 
         <div className="flex flex-wrap gap-2 pt-1">
           {game.tags.map((tag, tagIndex) => (
